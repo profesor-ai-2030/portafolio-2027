@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio & Academia | Profesor Bill Papas</title>
+
+    <!-- Fuentes obligatorias: Comfortaa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Comfortaa', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.35s ease-out forwards',
+                        'slide-up': 'slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'scale-in': 'scaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { opacity: '0', transform: 'translateY(16px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        scaleIn: {
+                            '0%': { opacity: '0', transform: 'scale(0.95)' },
+                            '100%': { opacity: '1', transform: 'scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Comfortaa', sans-serif;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .glass-card {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 9999px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.6);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col selection:bg-indigo-500 selection:text-white">
+
+    <!-- Fondo decorativo con gradientes suaves -->
+    <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 rounded-full bg-indigo-400/20 dark:bg-indigo-600/15 blur-3xl">
+        </div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 rounded-full bg-cyan-400/20 dark:bg-cyan-600/10 blur-3xl"></div>
+        <div
+            class="absolute bottom-0 right-1/4 w-96 h-96 rounded-full bg-fuchsia-400/15 dark:bg-fuchsia-600/10 blur-3xl">
+        </div>
+    </div>
+
+    <!-- Barra de Navegación -->
+    <header
+        class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/80 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 md:h-20 gap-3">
+
+                <!-- Logo / Marca -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+                    <div
+                        class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 flex items-center justify-center text-white shadow-lg shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                        <i data-lucide="cpu" class="w-5 h-5"></i>
+                    </div>
+                    <div class="hidden sm:block">
+                        <span
+                            class="block font-bold text-base md:text-lg leading-tight tracking-tight text-slate-900 dark:text-white">Bill
+                            Papas</span>
+                        <span class="block text-[11px] font-medium text-indigo-600 dark:text-indigo-400">Academia &
+                            Soluciones</span>
+                    </div>
+                </button>
+
+                <!-- Enlaces rápidos (Desktop) -->
+                <nav
+                    class="hidden lg:flex items-center gap-1 bg-slate-100/80 dark:bg-slate-900/80 p-1.5 rounded-2xl border border-slate-200/60 dark:border-slate-800">
+                    <button onclick="navigateTo('home')" id="nav-home"
+                        class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Inicio</button>
+                    <button onclick="navigateTo('cursos')" id="nav-cursos"
+                        class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Cursos</button>
+                    <button onclick="navigateTo('apps')" id="nav-apps"
+                        class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Aplicaciones
+                        Web</button>
+                    <button onclick="navigateTo('webs')" id="nav-webs"
+                        class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Páginas Web</button>
+                    <button onclick="navigateTo('pricing')" id="nav-pricing"
+                        class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all">Precios</button>
+                </nav>
+
+                <!-- Buscador global + Acciones -->
+                <div class="flex items-center gap-2 sm:gap-3 flex-1 sm:flex-initial justify-end">
+                    <div class="relative flex-1 sm:w-56 md:w-64 max-w-xs">
+                        <i data-lucide="search"
+                            class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+                        <input type="text" id="global-search" placeholder="Buscar en todo..." autocomplete="off"
+                            class="w-full pl-10 pr-8 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all placeholder:text-slate-400">
+                        <button id="clear-global-search" onclick="clearGlobalSearch()"
+                            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <!-- Botón Favoritos -->
+                    <button onclick="navigateTo('favorites')" id="nav-favorites" title="Ver Favoritos"
+                        class="relative p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-rose-400 dark:hover:border-rose-500 text-slate-700 dark:text-slate-200 transition-all">
+                        <i data-lucide="heart" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+                        <span id="fav-badge"
+                            class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-500 text-white text-[10px] font-bold flex items-center justify-center shadow-sm">0</span>
+                    </button>
+
+                    <!-- Interruptor Tema Claro / Oscuro -->
+                    <button onclick="toggleTheme()" id="theme-toggle" title="Cambiar tema"
+                        class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 text-slate-700 dark:text-slate-200 transition-all">
+                        <i data-lucide="moon" class="w-4 h-4 sm:w-5 sm:h-5 dark:hidden"></i>
+                        <i data-lucide="sun" class="w-4 h-4 sm:w-5 sm:h-5 hidden dark:block text-amber-400"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Contenido Principal -->
+    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+
+        <!-- VISTA: PORTADA (HOME) -->
+        <section id="view-home" class="animate-fade-in">
+            <!-- Hero -->
+            <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+                <div
+                    class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-5">
+                    <span class="w-2 h-2 rounded-full bg-indigo-500 animate-pulse"></span>
+                    Ecosistema Digital 2026
+                </div>
+                <h1
+                    class="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight mb-4">
+                    Explora <span
+                        class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500">Cursos,
+                        Apps y Webs</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Accede al catálogo completo de formación especializada, aplicaciones inteligentes desarrolladas en
+                    Python y plataformas web de alto rendimiento creadas por el Profesor Bill Papas.
+                </p>
+            </div>
+
+            <!-- 3 Grandes Cuadros / Tarjetas Interactivas -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+
+                <!-- Cuadro 1: Cursos -->
+                <div onclick="navigateTo('cursos')"
+                    class="group cursor-pointer relative overflow-hidden rounded-3xl p-7 sm:p-8 bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-xl shadow-slate-200/50 dark:shadow-none hover:shadow-2xl hover:shadow-indigo-500/10 hover:-translate-y-1.5 transition-all duration-300 glass-card flex flex-col justify-between min-h-[290px]">
+                    <div
+                        class="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-indigo-500/15 to-transparent rounded-bl-full transition-transform group-hover:scale-110">
+                    </div>
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30 group-hover:scale-105 transition-transform">
+                                <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800">
+                                7 elementos
+                            </span>
+                        </div>
+                        <h2
+                            class="text-2xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                            Cursos</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Formación práctica en Python, Inteligencia Artificial, Big Data, Análisis y Ciencia de
+                            Datos, Ciberseguridad y Machine Learning.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm font-bold text-indigo-600 dark:text-indigo-400">
+                        <span>Explorar categoría</span>
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Cuadro 2: Aplicaciones Web -->
+                <div onclick="navigateTo('apps')"
+                    class="group cursor-pointer relative overflow-hidden rounded-3xl p-7 sm:p-8 bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-cyan-400 dark:hover:border-cyan-500 shadow-xl shadow-slate-200/50 dark:shadow-none hover:shadow-2xl hover:shadow-cyan-500/10 hover:-translate-y-1.5 transition-all duration-300 glass-card flex flex-col justify-between min-h-[290px]">
+                    <div
+                        class="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-cyan-500/15 to-transparent rounded-bl-full transition-transform group-hover:scale-110">
+                    </div>
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:scale-105 transition-transform">
+                                <i data-lucide="terminal-square" class="w-7 h-7"></i>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-50 dark:bg-cyan-950 text-cyan-700 dark:text-cyan-300 border border-cyan-200/60 dark:border-cyan-800">
+                                9 elementos
+                            </span>
+                        </div>
+                        <h2
+                            class="text-2xl font-bold text-slate-900 dark:text-white mb-1 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                            Aplicaciones Web</h2>
+                        <span
+                            class="inline-block text-xs font-semibold text-cyan-600 dark:text-cyan-400 mb-2">Aplicaciones
+                            Python</span>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Agente de revisiones, segundo Cerebro, telemedicina, analizador CSV, panel personal,
+                            NetFlix, radar subacuático, Spatial-IA y tareas.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm font-bold text-cyan-600 dark:text-cyan-400">
+                        <span>Explorar categoría</span>
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Cuadro 3: Páginas Web -->
+                <div onclick="navigateTo('webs')"
+                    class="group cursor-pointer relative overflow-hidden rounded-3xl p-7 sm:p-8 bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-fuchsia-400 dark:hover:border-fuchsia-500 shadow-xl shadow-slate-200/50 dark:shadow-none hover:shadow-2xl hover:shadow-fuchsia-500/10 hover:-translate-y-1.5 transition-all duration-300 glass-card flex flex-col justify-between min-h-[290px]">
+                    <div
+                        class="absolute top-0 right-0 w-36 h-36 bg-gradient-to-bl from-fuchsia-500/15 to-transparent rounded-bl-full transition-transform group-hover:scale-110">
+                    </div>
+                    <div>
+                        <div class="flex items-start justify-between mb-6">
+                            <div
+                                class="w-14 h-14 rounded-2xl bg-gradient-to-br from-fuchsia-500 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-fuchsia-500/30 group-hover:scale-105 transition-transform">
+                                <i data-lucide="globe" class="w-7 h-7"></i>
+                            </div>
+                            <span
+                                class="px-3 py-1 rounded-full text-xs font-bold bg-fuchsia-50 dark:bg-fuchsia-950 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-200/60 dark:border-fuchsia-800">
+                                8 elementos
+                            </span>
+                        </div>
+                        <h2
+                            class="text-2xl font-bold text-slate-900 dark:text-white mb-2 group-hover:text-fuchsia-600 dark:group-hover:text-fuchsia-400 transition-colors">
+                            Páginas Web</h2>
+                        <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                            Sitios corporativos y plataformas digitales a medida: Bolsa, Carpintería, Clínica Cemediq,
+                            Hamila Health, Plataforma Odontológica, Manyuri Ordoñez, Daniela Espinoza y MediConnect.
+                        </p>
+                    </div>
+                    <div
+                        class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-sm font-bold text-fuchsia-600 dark:text-fuchsia-400">
+                        <span>Explorar categoría</span>
+                        <i data-lucide="arrow-right"
+                            class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Estadísticas rápidas -->
+            <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-4">
+                <div
+                    class="rounded-2xl p-5 bg-white/60 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 text-center">
+                    <div class="text-2xl font-bold text-indigo-600 dark:text-indigo-400">24</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Recursos Totales</div>
+                </div>
+                <div
+                    class="rounded-2xl p-5 bg-white/60 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 text-center">
+                    <div class="text-2xl font-bold text-cyan-600 dark:text-cyan-400">7</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Cursos Especializados</div>
+                </div>
+                <div
+                    class="rounded-2xl p-5 bg-white/60 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 text-center">
+                    <div class="text-2xl font-bold text-teal-600 dark:text-teal-400">9</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Apps en Python</div>
+                </div>
+                <div
+                    class="rounded-2xl p-5 bg-white/60 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800 text-center">
+                    <div class="text-2xl font-bold text-fuchsia-600 dark:text-fuchsia-400">8</div>
+                    <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sitios Web Activos</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA: DETALLE DE CATEGORÍA / FAVORITOS / BÚSQUEDA GLOBAL -->
+        <section id="view-list" class="hidden animate-slide-up">
+            <!-- Cabecera de vista -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <div>
+                    <button onclick="navigateTo('home')"
+                        class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline mb-3">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        Volver a la vista principal
+                    </button>
+                    <div class="flex items-center gap-3">
+                        <div id="list-icon-box"
+                            class="w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md"></div>
+                        <div>
+                            <h2 id="list-title" class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                            </h2>
+                            <p id="list-subtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Buscador interno -->
+                <div class="relative w-full md:w-72">
+                    <i data-lucide="filter"
+                        class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+                    <input type="text" id="internal-search" placeholder="Filtrar en esta vista..." autocomplete="off"
+                        class="w-full pl-10 pr-9 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/50 transition-all">
+                    <button id="clear-internal-search" onclick="clearInternalSearch()" title="Limpiar filtro"
+                        class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filtros por etiqueta -->
+            <div id="tag-filters" class="flex flex-wrap gap-2 mb-6"></div>
+
+            <!-- Grid de tarjetas -->
+            <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Estado vacío -->
+            <div id="empty-state"
+                class="hidden text-center py-16 px-4 rounded-3xl bg-white/60 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700">
+                <div
+                    class="w-14 h-14 mx-auto rounded-2xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-slate-400 mb-4">
+                    <i data-lucide="search-x" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white mb-1">No se encontraron elementos</h3>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mb-5">Prueba con otra palabra clave o cambia los
+                    filtros activos.</p>
+                <button onclick="resetFilters()"
+                    class="px-5 py-2.5 rounded-xl bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700 transition-colors">
+                    Limpiar filtros
+                </button>
+            </div>
+        </section>
+
+        <!-- VISTA: PRECIOS Y TARIFAS -->
+        <section id="view-pricing" class="hidden animate-slide-up">
+            <!-- Cabecera de Precios -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+                <div>
+                    <button onclick="navigateTo('home')"
+                        class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold text-indigo-600 dark:text-indigo-400 hover:underline mb-3">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        Volver a la vista principal
+                    </button>
+                    <div class="flex items-center gap-3">
+                        <div
+                            class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-lg shadow-emerald-500/25">
+                            <i data-lucide="badge-euro" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">Precios y Tarifas
+                            </h2>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Planes transparentes en
+                                euros (€) para Cursos, Aplicaciones Web y Páginas Web</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtros por categoría + Selector Mensual/Anual -->
+                <div class="flex flex-wrap items-center gap-3">
+                    <div
+                        class="flex flex-wrap gap-1.5 bg-slate-100/90 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
+                        <button onclick="setPricingFilter('all')" id="pf-all"
+                            class="pf-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm">Todo</button>
+                        <button onclick="setPricingFilter('cursos')" id="pf-cursos"
+                            class="pf-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300">Cursos</button>
+                        <button onclick="setPricingFilter('apps')" id="pf-apps"
+                            class="pf-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300">Aplicaciones
+                            Web</button>
+                        <button onclick="setPricingFilter('webs')" id="pf-webs"
+                            class="pf-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300">Páginas
+                            Web</button>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-2 bg-white/80 dark:bg-slate-900/80 px-3.5 py-2 rounded-2xl border border-slate-200 dark:border-slate-800">
+                        <span id="billing-label-monthly"
+                            class="text-xs font-bold text-indigo-600 dark:text-indigo-400">Mensual</span>
+                        <button onclick="toggleBillingCycle()" id="billing-toggle"
+                            aria-label="Cambiar facturación mensual o anual"
+                            class="relative w-11 h-6 rounded-full bg-slate-200 dark:bg-slate-700 transition-colors p-0.5">
+                            <span id="billing-knob"
+                                class="block w-5 h-5 rounded-full bg-indigo-600 transition-transform"></span>
+                        </button>
+                        <span id="billing-label-annual"
+                            class="text-xs font-semibold text-slate-500 dark:text-slate-400">Anual <span
+                                class="ml-1 px-1.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold">-20%</span></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contenido dinámico de Precios -->
+            <div id="pricing-sections" class="space-y-12"></div>
+        </section>
+
+    </main>
+
+    <!-- MODAL DE DETALLE -->
+    <div id="detail-modal"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+        <div id="modal-content"
+            class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl p-6 sm:p-8 animate-scale-in relative">
+            <button onclick="closeModal()"
+                class="absolute top-5 right-5 z-10 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div id="modal-thumbnail-wrap"
+                class="hidden mb-6 aspect-video w-full overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-800">
+                <img id="modal-thumbnail" src="" alt="" class="h-full w-full object-cover">
+            </div>
+
+            <div class="flex items-start gap-4 mb-6 pr-10">
+                <div id="modal-icon"
+                    class="w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center text-white shadow-lg"></div>
+                <div>
+                    <span id="modal-category"
+                        class="inline-block text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 mb-1"></span>
+                    <h3 id="modal-title"
+                        class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white leading-tight"></h3>
+                </div>
+            </div>
+
+            <div id="modal-tags" class="flex flex-wrap gap-2 mb-6"></div>
+
+            <p id="modal-description"
+                class="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed mb-6"></p>
+
+            <div
+                class="rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 p-5 mb-7">
+                <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center gap-2">
+                    <i data-lucide="list-checks" class="w-4 h-4 text-indigo-500"></i>
+                    <span id="modal-features-title">Características principales</span>
+                </h4>
+                <ul id="modal-features" class="space-y-2.5 text-sm text-slate-600 dark:text-slate-300"></ul>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3">
+                <button id="modal-primary-btn" onclick="handlePrimaryAction()"
+                    class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="rocket" class="w-4 h-4"></i>
+                    <span id="modal-primary-text">Ver detalles / Iniciar</span>
+                </button>
+                <button onclick="goToItemPricing()"
+                    class="py-3 px-5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 hover:border-emerald-400 text-emerald-700 dark:text-emerald-300 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="badge-euro" class="w-4 h-4"></i>
+                    <span>Ver precio</span>
+                </button>
+                <button id="modal-fav-btn" onclick="toggleFavoriteFromModal()"
+                    class="py-3 px-5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-rose-400 dark:hover:border-rose-500 font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="heart" class="w-4 h-4"></i>
+                    <span id="modal-fav-text">Guardar en favoritos</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contenedor de Toast Notifications -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Pie de página OBLIGATORIO -->
+    <footer
+        class="mt-auto border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-950/60 glass-card">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">© 2026 | Creado por Profesor Bill Papas
+            </p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5">© 2026 | Todos los Derechos Reservados</p>
+        </div>
+    </footer>
+
+    <!-- Lógica de la Aplicación -->
+    <script>
+        // Base de datos completa con los 3 grupos exactos solicitados
+        const CATALOG = [
+            // Categoría 1: Cursos (7 elementos)
+            {
+                id: 'curso-python',
+                category: 'cursos',
+                categoryLabel: 'Cursos',
+                title: 'Python',
+                icon: 'code-2',
+                gradient: 'from-indigo-500 to-blue-600',
+                thumbnail: 'python.jpg',
+                thumbnailAlt: '',
+                tags: ['Python', 'Nivel Inicial - Avanzado', 'Programación'],
+                description: 'Domina el lenguaje de programación más versátil del mundo. Desde los fundamentos de sintaxis y estructuras de datos hasta programación orientada a objetos, automatización y desarrollo de APIs.',
+                featuresTitle: 'Temario principal',
+                features: [
+                    'Fundamentos, control de flujo y funciones avanzadas.',
+                    'Programación orientada a objetos (POO) y módulos.',
+                    'Manipulación de archivos, automatización y scripting.',
+                    'Proyectos reales con librerías del ecosistema Python.'
+                ],
+                actionText: 'Iniciar curso'
+            },
+            {
+                id: 'curso-ia',
+                category: 'cursos',
+                categoryLabel: 'Cursos',
+                title: 'Inteligencia Artificial',
+                icon: 'brain-circuit',
+                gradient: 'from-violet-500 to-purple-600',
+                thumbnail: 'inteligencia_artificial.jpg',
+                thumbnailAlt: '',
+                tags: ['IA', 'Avanzado', 'LLMs'],
+                description: 'Explora los pilares de la Inteligencia Artificial moderna, incluyendo modelos generativos, agentes inteligentes, procesamiento de lenguaje natural e integración práctica en soluciones empresariales.',
+                featuresTitle: 'Temario principal',
+                features: [
+                    'Arquitecturas de IA moderna y redes neuronales.',
+                    'Ingeniería de prompts y agentes autónomos.',
+                    'Integración de APIs de modelos de lenguaje.',
+                    'Ética, seguridad y despliegue en producción.'
+                ],
+                actionText: 'Iniciar curso'
+            },
+            {
+                id: 'curso-big-data',
+                category: 'cursos',
+                categoryLabel: 'Cursos',
+                title: 'Big Data',
+                icon: 'database',
+                gradient: 'from-blue-500 to-cyan-600',
+                thumbnail: 'big_data.jpg',
+                thumbnailAlt: '',
+                tags: ['Big Data', 'Datos', 'Intermedio'],
+                description: 'Aprende a diseñar e implementar arquitecturas capaces de procesar, almacenar y analizar volúmenes masivos de datos en tiempo real con herramientas líderes de la industria.',
+                featuresTitle: 'Temario principal',
+                features: [
+                    'Pipelines de ingestión ETL/ELT a gran escala.',
+                    'Almacenamiento distribuido y Data Lakes.',
+                    'Procesamiento batch y en streaming.',
+                    'Optimización de consultas y gobierno del dato.'
+                ],
+                actionText: 'Iniciar curso'
+            },
+            {
+                id: 'curso-analisis-datos',
+                category: 'cursos',
+                categoryLabel: 'Cursos',
+                title: 'Análisis de Datos',
+                icon: 'bar-chart-3',
+                gradient: 'from-emerald-500 to-teal-600',
+                thumbnail: 'análisis_de_datos.jpg',
+                thumbnailAlt: '',
+                tags: ['Datos', 'Python', 'Visualización'],
+                description: 'Convierte datos en bruto en decisiones estratégicas. Aprende a limpiar, explorar y visualizar información mediante tablas dinámicas, dashboards interactivos y storytelling analítico.',
+                featuresTitle: 'Temario principal',
+                features: [
+                    'Limpieza, transformación y análisis exploratorio (EDA).',
+                    'Dominio de Pandas, NumPy y SQL analítico.',
+                    'Visualización efectiva de KPIs y métricas.',
+                    'Creación de informes ejecutivos automatizados.'
+                ],
+                actionText: 'Iniciar curso'
+            },
+            {
+                id: 'curso-ciencia-datos',
+                category: 'cursos',
+                categoryLabel: 'Cursos',
+                title: 'Ciencia de Datos',
+                icon: 'flask-conical',
+                gradient: 'from-sky-500 to-indigo-600',
+                thumbnail: 'ciencia_de_datos.jpg',
+                tags: ['Ciencia de Datos', 'Python', 'Estadística'],
+                description: 'Combina estadística aplicada, programación y conocimiento de negocio para construir modelos predictivos rigurosos y resolver problemas complejos basados en evidencia.',
+                featuresTitle: 'Temario principal',
+                features: [
+                    'Probabilidad, inferencia estadística y pruebas A/B.',
+                    'Ingeniería de características (Feature Engineering).',
+                    'Validación cruzada y evaluación de modelos.',
+                    'Comunicación de resultados científicos.'
+                ],
+                actionText: 'Iniciar curso'
+            },
+            {
+                id: 'curso-ciberseguridad',
+                category: 'cursos',
+                categoryLabel: 'Cursos',
+                title: 'CiberSeguridad',
+                icon: 'shield-check',
+                gradient: 'from-rose-500 to-red-600',
+                thumbnail: 'ciberseguridad.jpg',
+                thumbnailAlt: '',
+                tags: ['Seguridad', 'Intermedio', 'Redes'],
+                description: 'Protege sistemas, redes y aplicaciones frente a amenazas digitales. Aprende principios de defensa en profundidad, análisis de vulnerabilidades y buenas prácticas de seguridad.',
+                featuresTitle: 'Temario principal',
+                features: [
+                    'Seguridad en redes, protocolos y cifrado.',
+                    'Auditoría de vulnerabilidades y OWASP Top 10.',
+                    'Protección de aplicaciones web y APIs.',
+                    'Respuesta ante incidentes y análisis forense básico.'
+                ],
+                actionText: 'Iniciar curso'
+            },
+            {
+                id: 'curso-ml',
+                category: 'cursos',
+                categoryLabel: 'Cursos',
+                title: 'Machine Learning',
+                icon: 'network',
+                gradient: 'from-indigo-600 to-fuchsia-600',
+                thumbnail: 'machine_learning.jpg',
+                thumbnailAlt: '',
+                tags: ['ML', 'IA', 'Python'],
+                description: 'Construye, entrena y optimiza modelos de aprendizaje automático supervisado y no supervisado para clasificación, regresión, clustering y sistemas de recomendación.',
+                featuresTitle: 'Temario principal',
+                features: [
+                    'Algoritmos de regresión, árboles y ensamblados.',
+                    'Clustering y reducción de dimensionalidad.',
+                    'Ajuste de hiperparámetros con Scikit-Learn.',
+                    'Despliegue y monitoreo de modelos (MLOps).'
+                ],
+                actionText: 'Iniciar curso'
+            },
+
+            // Categoría 2: Aplicaciones Web / Aplicaciones Python (9 elementos)
+            {
+                id: 'app-agente',
+                category: 'apps',
+                categoryLabel: 'Aplicaciones Python',
+                title: 'Agente',
+                icon: 'bot',
+                gradient: 'from-cyan-500 to-blue-600',
+                thumbnail: 'agente.jpg',
+                thumbnailAlt: '',
+                tags: ['Python', 'IA', 'Productividad'],
+                description: 'Agente de revisiones diarias y semanales diseñado para estructurar el seguimiento de metas, evaluar avances, detectar bloqueos y generar resúmenes accionables de forma guiada.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Flujos estructurados de revisión diaria y retrospectiva semanal.',
+                    'Análisis de logros, prioridades y tareas pendientes.',
+                    'Generación automática de planes de enfoque para el siguiente ciclo.',
+                    'Historial de revisiones y evolución de hábitos.'
+                ],
+                actionText: 'Abrir aplicación'
+            },
+            {
+                id: 'app-cerebro',
+                category: 'apps',
+                categoryLabel: 'Aplicaciones Python',
+                title: 'Cerebro',
+                icon: 'brain',
+                gradient: 'from-purple-500 to-indigo-600',
+                thumbnail: 'cerebro.jpg',
+                thumbnailAlt: '',
+                tags: ['Python', 'PKM', 'Conocimiento'],
+                description: 'Un segundo cerebro completo para la gestión del conocimiento personal. Permite capturar ideas, conectar notas entre sí, organizar recursos y recuperar información clave al instante.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Organización de notas, referencias e ideas interconectadas.',
+                    'Búsqueda rápida y filtrado por etiquetas temáticas.',
+                    'Estructura inspirada en metodologías de Segundo Cerebro (PKM).',
+                    'Síntesis y consulta ágil de tu base de conocimiento personal.'
+                ],
+                actionText: 'Abrir aplicación'
+            },
+            {
+                id: 'app-consultas',
+                category: 'apps',
+                categoryLabel: 'Aplicaciones Python',
+                title: 'Consultas',
+                icon: 'video',
+                gradient: 'from-teal-500 to-emerald-600',
+                thumbnail: 'consultas.jpg',
+                thumbnailAlt: '',
+                tags: ['Python', 'Salud', 'Telemedicina'],
+                description: 'Plataforma de consultas y video consultas médicas orientada a facilitar la atención remota, la programación de citas y el seguimiento cercano entre profesional y paciente.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Gestión integral de consultas presenciales y video consultas médicas.',
+                    'Agenda organizada de citas y recordatorios de sesión.',
+                    'Interfaz clara y accesible enfocada en la experiencia del paciente.',
+                    'Registro estructurado de notas y seguimiento de atención.'
+                ],
+                actionText: 'Abrir aplicación'
+            },
+            {
+                id: 'app-csv',
+                category: 'apps',
+                categoryLabel: 'Aplicaciones Python',
+                title: 'CSV',
+                icon: 'file-spreadsheet',
+                gradient: 'from-emerald-500 to-green-600',
+                thumbnail: 'CSV.jpg',
+                thumbnailAlt: '',
+                tags: ['Python', 'Datos', 'Pandas'],
+                description: 'Analizador de archivos CSV construido con Python para cargar, limpiar, explorar y visualizar conjuntos de datos tabulares al instante con estadísticas descriptivas automáticas.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Detección automática de columnas, delimitadores y tipos de dato.',
+                    'Limpieza de valores nulos, inconsistencias y duplicados.',
+                    'Visualizaciones interactivas y resúmenes estadísticos al vuelo.',
+                    'Exportación del archivo CSV procesado y listo para usar.'
+                ],
+                actionText: 'Abrir aplicación'
+            },
+            {
+                id: 'app-panel-control',
+                category: 'apps',
+                categoryLabel: 'Aplicaciones Python',
+                title: 'Panel de Control',
+                icon: 'layout-dashboard',
+                gradient: 'from-blue-600 to-indigo-600',
+                thumbnail: 'panel_de_control.jpg',
+                thumbnailAlt: '',
+                tags: ['Python', 'Personal', 'Dashboard'],
+                description: 'Panel de control personal centralizado para visualizar de un vistazo tus métricas clave, objetivos activos, hábitos, agenda y resumen de progreso diario.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Vista unificada de indicadores personales y metas activas.',
+                    'Tarjetas de resumen y gráficos de evolución temporal.',
+                    'Acceso rápido a tus áreas clave de enfoque diario.',
+                    'Diseño adaptable y minimalista para escritorio y móvil.'
+                ],
+                actionText: 'Abrir aplicación'
+            },
+            {
+                id: 'app-netflix',
+                category: 'apps',
+                categoryLabel: 'Aplicaciones Python',
+                title: 'NetFlix',
+                icon: 'tv',
+                gradient: 'from-red-600 to-rose-700',
+                thumbnail: 'netflix.jpg',
+                thumbnailAlt: '',
+                tags: ['Python', 'Streaming', 'Entretenimiento'],
+                description: 'Aplicación web inspirada en plataformas de streaming para explorar catálogos de series y películas, gestionar perfiles, guardar listas y descubrir recomendaciones.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Catálogo organizado por géneros, estrenos y tendencias.',
+                    'Gestión de perfiles y lista personalizada ("Mi lista").',
+                    'Búsqueda instantánea y fichas detalladas de títulos.',
+                    'Seguimiento de progreso y reproducción fluida.'
+                ],
+                actionText: 'Abrir aplicación'
+            },
+            {
+                id: 'app-radar',
+                category: 'apps',
+                categoryLabel: 'Aplicaciones Python',
+                title: 'Radar',
+                icon: 'radar',
+                gradient: 'from-cyan-600 to-sky-600',
+                thumbnail: 'radar.jpg',
+                thumbnailAlt: '',
+                tags: ['Python', 'Radar Subacuático', 'Agua'],
+                description: 'Sistema integral de análisis de agua mediante radar subacuático. Procesa señales acústicas y datos ambientales para evaluar la calidad, densidad y anomalías en entornos acuáticos.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Procesamiento y visualización de lecturas de radar subacuático.',
+                    'Análisis integral de parámetros y calidad del agua.',
+                    'Detección temprana de anomalías, partículas y variaciones.',
+                    'Panel histórico de monitoreo y reportes técnicos.'
+                ],
+                actionText: 'Abrir aplicación'
+            },
+            {
+                id: 'app-spatial-ia',
+                category: 'apps',
+                categoryLabel: 'Aplicaciones Python',
+                title: 'Spatial-IA',
+                icon: 'globe-2',
+                gradient: 'from-indigo-500 to-cyan-500',
+                thumbnail: 'spatial_ia.jpg',
+                thumbnailAlt: '',
+                tags: ['Python', 'IA', 'Gemelo Digital'],
+                description: 'Gemelo digital climático y energético impulsado por Inteligencia Artificial. Permite simular escenarios, analizar variables ambientales y optimizar el consumo energético territorial.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Modelado y simulación de gemelo digital climático y energético.',
+                    'Análisis espacial de indicadores térmicos y de consumo.',
+                    'Escenarios predictivos para eficiencia y sostenibilidad.',
+                    'Visualización interactiva para apoyo en la toma de decisiones.'
+                ],
+                actionText: 'Abrir aplicación'
+            },
+            {
+                id: 'app-tareas',
+                category: 'apps',
+                categoryLabel: 'Aplicaciones Python',
+                title: 'Tareas',
+                icon: 'check-square',
+                gradient: 'from-teal-500 to-cyan-600',
+                thumbnail: 'tareas.jpg',
+                thumbnailAlt: '',
+                tags: ['Python', 'Productividad', 'Gestión'],
+                description: 'Gestor de tareas y productividad diseñado para organizar prioridades, fechas límite y estados de avance con una experiencia ágil, clara y libre de distracciones.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Organización flexible por estado, proyecto y prioridad.',
+                    'Filtros rápidos para tareas pendientes, en curso y completadas.',
+                    'Seguimiento claro del progreso y enfoque diario.',
+                    'Interfaz ligera optimizada para productividad personal y de equipo.'
+                ],
+                actionText: 'Abrir aplicación'
+            },
+
+            // Categoría 3: Páginas Web (8 elementos)
+            {
+                id: 'web-bolsa',
+                category: 'webs',
+                categoryLabel: 'Páginas Web',
+                title: 'Bolsa',
+                icon: 'trending-up',
+                gradient: 'from-emerald-600 to-teal-700',
+                thumbnail: 'bolsa.jpg',
+                thumbnailAlt: 'Vista previa del sitio web Bolsa y mercados financieros',
+                tags: ['Web', 'Finanzas', 'Mercados'],
+                description: 'Plataforma web dedicada al seguimiento de mercados bursátiles, cotizaciones, índices financieros y análisis de carteras con una interfaz clara y orientada a la toma de decisiones.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Seguimiento de cotizaciones, índices y variaciones del mercado.',
+                    'Gráficos comparativos y fichas de activos financieros.',
+                    'Listas de seguimiento personalizadas y alertas clave.',
+                    'Diseño adaptable a escritorio y dispositivos móviles.'
+                ],
+                actionText: 'Visitar vista previa'
+            },
+            {
+                id: 'web-carpinteria',
+                category: 'webs',
+                categoryLabel: 'Páginas Web',
+                title: 'Carpintería',
+                icon: 'hammer',
+                gradient: 'from-amber-600 to-yellow-700',
+                thumbnail: 'carpintería.jpg',
+                thumbnailAlt: 'Vista previa del sitio web para taller de carpintería artesanal',
+                tags: ['Web', 'Corporativa', 'Diseño'],
+                description: 'Sitio web elegante para taller de carpintería artesanal y mobiliario a medida. Destaca la calidad de los materiales, catálogo de trabajos realizados y solicitud de presupuesto.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Galería visual de proyectos en madera.',
+                    'Sección de servicios: puertas, cocinas y muebles a medida.',
+                    'Formulario de contacto y solicitud de visita.',
+                    'Optimizada para carga rápida y dispositivos móviles.'
+                ],
+                actionText: 'Visitar vista previa'
+            },
+            {
+                id: 'web-cemediq',
+                category: 'webs',
+                categoryLabel: 'Páginas Web',
+                title: 'Clinica Cemediq',
+                icon: 'stethoscope',
+                gradient: 'from-fuchsia-500 to-pink-600',
+                thumbnail: 'clínica_cemediq.jpg',
+                thumbnailAlt: '',
+                tags: ['Web', 'Salud', 'Clínica'],
+                description: 'Portal web profesional para Clínica Cemediq, enfocado en la confianza del paciente, presentación clara de especialidades médicas y reserva ágil de citas.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Catálogo detallado de especialidades y equipo médico.',
+                    'Acceso directo a reserva de citas y horarios.',
+                    'Diseño limpio, accesible y adaptado a móviles.',
+                    'Información clara de ubicación y contacto.'
+                ],
+                actionText: 'Visitar vista previa'
+            },
+            {
+                id: 'web-hamila',
+                category: 'webs',
+                categoryLabel: 'Páginas Web',
+                title: 'Hamila Health',
+                icon: 'heart-pulse',
+                gradient: 'from-purple-500 to-fuchsia-600',
+                thumbnail: 'hamila_health_foundation.jpg',
+                thumbnailAlt: '',
+                tags: ['Web', 'Salud', 'Bienestar'],
+                description: 'Plataforma web moderna para Hamila Health, orientada a servicios de salud y bienestar integral con una experiencia de usuario fluida, cercana y profesional.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Arquitectura de información orientada al usuario.',
+                    'Presentación visual de programas y tratamientos.',
+                    'Llamadas a la acción claras para consultas.',
+                    'Rendimiento optimizado y SEO estructurado.'
+                ],
+                actionText: 'Visitar vista previa'
+            },
+            {
+                id: 'web-odontologica',
+                category: 'webs',
+                categoryLabel: 'Páginas Web',
+                title: 'Plataforma Odontológica',
+                icon: 'smile',
+                gradient: 'from-cyan-500 to-fuchsia-500',
+                thumbnail: 'plataforma_odontológica.jpg',
+                thumbnailAlt: '',
+                tags: ['Web', 'Salud', 'Plataforma'],
+                description: 'Solución web integral para el sector odontológico que combina información de tratamientos, gestión de pacientes y una imagen digital moderna y confiable.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Módulos informativos de estética e implantología.',
+                    'Interfaz moderna diseñada para clínica digital.',
+                    'Navegación intuitiva para citas y seguimiento.',
+                    'Diseño totalmente adaptable a tablets y móviles.'
+                ],
+                actionText: 'Visitar vista previa'
+            },
+            {
+                id: 'web-manyuri-ordonez',
+                category: 'webs',
+                categoryLabel: 'Páginas Web',
+                title: 'Manyuri Ordoñez',
+                icon: 'globe',
+                gradient: 'from-fuchsia-500 to-rose-500',
+                thumbnail: 'manyuri_ordonez.jpg',
+                thumbnailAlt: 'Vista previa del sitio web Manyuri Ordoñez',
+                tags: ['Web', 'Marca Personal', 'Diseño'],
+                description: 'Sitio web profesional diseñado para Manyuri Ordoñez, enfocado en proyectar una identidad digital sólida, presentación clara de servicios y contacto directo con clientes.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Diseño moderno y adaptado a dispositivos móviles.',
+                    'Presentación estructurada de servicios y portafolio.',
+                    'Sección de contacto y solicitud de consultas.',
+                    'Optimización de velocidad y posicionamiento SEO.'
+                ],
+                actionText: 'Visitar vista previa'
+            },
+            {
+                id: 'web-daniela-espinoza',
+                category: 'webs',
+                categoryLabel: 'Páginas Web',
+                title: 'Daniela Espinoza',
+                icon: 'globe',
+                gradient: 'from-rose-500 to-fuchsia-600',
+                thumbnail: 'daniela_espinoza.jpg',
+                thumbnailAlt: 'Vista previa del sitio web Daniela Espinoza',
+                tags: ['Web', 'Marca Personal', 'Diseño'],
+                description: 'Sitio web profesional diseñado para Daniela Espinoza, orientado a destacar su marca personal, portafolio de servicios y canales de contacto directo.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Diseño moderno y adaptado a dispositivos móviles.',
+                    'Presentación estructurada de servicios y portafolio.',
+                    'Sección de contacto y solicitud de consultas.',
+                    'Optimización de velocidad y posicionamiento SEO.'
+                ],
+                actionText: 'Visitar vista previa'
+            },
+            {
+                id: 'web-mediconnect',
+                category: 'webs',
+                categoryLabel: 'Páginas Web',
+                title: 'MediConnect',
+                icon: 'activity',
+                gradient: 'from-teal-500 to-indigo-600',
+                thumbnail: 'mediconnect.jpg',
+                thumbnailAlt: 'Vista previa del sitio web MediConnect',
+                tags: ['Web', 'Salud', 'Plataforma'],
+                description: 'Plataforma web médica diseñada para conectar pacientes con profesionales de la salud, facilitando el acceso a especialidades, gestión de citas y comunicación segura.',
+                featuresTitle: 'Características principales',
+                features: [
+                    'Directorio de especialistas y búsqueda por área médica.',
+                    'Reserva y gestión de citas en línea.',
+                    'Interfaz moderna, accesible y adaptada a móviles.',
+                    'Enfoque en la experiencia del paciente y optimización SEO.'
+                ],
+                actionText: 'Visitar vista previa'
+            }
+        ];
+
+        // Estado de la aplicación
+        let currentView = 'home';
+        let activeTag = 'Todas';
+        let activeModalItem = null;
+        let favorites = JSON.parse(localStorage.getItem('bp_favorites') || '[]');
+        let billingCycle = 'monthly'; // 'monthly' | 'annual'
+        let pricingFilter = 'all';    // 'all' | 'cursos' | 'apps' | 'webs'
+
+        // Tarifas y precios en EUR (€) para cada elemento del catálogo
+        const PRICING_DATA = {
+            cursos: [
+                { id: 'curso-python', title: 'Python', price: 149, level: 'Inicial - Avanzado' },
+                { id: 'curso-ia', title: 'Inteligencia Artificial', price: 249, level: 'Avanzado' },
+                { id: 'curso-big-data', title: 'Big Data', price: 229, level: 'Intermedio' },
+                { id: 'curso-analisis-datos', title: 'Análisis de Datos', price: 179, level: 'Intermedio' },
+                { id: 'curso-ciencia-datos', title: 'Ciencia de Datos', price: 239, level: 'Intermedio - Avanzado' },
+                { id: 'curso-ciberseguridad', title: 'CiberSeguridad', price: 219, level: 'Intermedio' },
+                { id: 'curso-ml', title: 'Machine Learning', price: 269, level: 'Avanzado' }
+            ],
+            apps: [
+                { id: 'app-agente', title: 'Agente', subtitle: 'Revisiones diarias y semanales', monthly: 19, custom: 490 },
+                { id: 'app-cerebro', title: 'Cerebro', subtitle: 'Segundo cerebro (PKM)', monthly: 24, custom: 590 },
+                { id: 'app-consultas', title: 'Consultas', subtitle: 'Consultas y video consultas médicas', monthly: 49, custom: 1490 },
+                { id: 'app-csv', title: 'CSV', subtitle: 'Analizador de archivos CSV', monthly: 15, custom: 390 },
+                { id: 'app-panel-control', title: 'Panel de Control', subtitle: 'Panel de control personal', monthly: 19, custom: 450 },
+                { id: 'app-netflix', title: 'NetFlix', subtitle: 'Catálogo, perfiles y reproducción streaming', monthly: 29, custom: 690 },
+                { id: 'app-radar', title: 'Radar', subtitle: 'Análisis de agua con radar subacuático', monthly: 89, custom: 2900 },
+                { id: 'app-spatial-ia', title: 'Spatial-IA', subtitle: 'Gemelo digital climático y energético', monthly: 99, custom: 3400 },
+                { id: 'app-tareas', title: 'Tareas', subtitle: 'Gestor de tareas y productividad', monthly: 14, custom: 350 }
+            ],
+            webs: [
+                { id: 'web-bolsa', title: '(estilo:) Bolsa', tier: 'Finanzas / Mercados', price: 1690, maintenance: 79, highlights: ['Cotizaciones, índices y seguimiento', 'Gráficos comparativos de activos', 'Diseño responsive y optimización SEO'] },
+                { id: 'web-carpinteria', title: '(estilo:) Carpintería', tier: 'Básica / Taller', price: 690, maintenance: 39, highlights: ['Diseño responsive a medida', 'Galería de proyectos en madera', 'Formulario de presupuesto y contacto'] },
+                { id: 'web-cemediq', title: '(estilo:) Clinica Cemediq', tier: 'Corporativa', price: 1490, maintenance: 69, highlights: ['Catálogo de especialidades médicas', 'Reserva de citas y horarios', 'SEO local y optimización móvil'] },
+                { id: 'web-hamila', title: '(estilo:) Hamila Health', tier: 'Corporativa Plus', price: 1790, maintenance: 79, highlights: ['Programas de salud y bienestar', 'Llamadas a la acción y captación', 'Arquitectura rápida y escalable'] },
+                { id: 'web-odontologica', title: '(estilo:) I.A Odontológica', tier: 'Plataforma a medida', price: 2490, maintenance: 99, highlights: ['Módulos de tratamientos y clínica', 'Gestión digital de pacientes', 'Integración de citas y seguimiento'] },
+                { id: 'web-manyuri-ordonez', title: '(estilo:) Manyuri Ordoñez', tier: 'Marca Personal', price: 1290, maintenance: 59, highlights: ['Diseño responsive personalizado', 'Sección de servicios y trayectoria', 'Contacto directo y optimización SEO'] },
+                { id: 'web-daniela-espinoza', title: '(estilo:) Daniela Espinoza', tier: 'Marca Personal', price: 1290, maintenance: 59, highlights: ['Diseño responsive personalizado', 'Sección de servicios y trayectoria', 'Contacto directo y optimización SEO'] },
+                { id: 'web-mediconnect', title: '(estilo:) MediConnect', tier: 'Plataforma a medida', price: 1890, maintenance: 89, highlights: ['Directorio de especialistas médicos', 'Reserva y gestión de citas online', 'Interfaz responsive y SEO optimizado'] }
+            ]
+        };
+
+        // Inicialización
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            updateFavBadge();
+            updateNavHighlight();
+            lucide.createIcons();
+
+            // Normalizador para ignorar mayúsculas, minúsculas y tildes/acentos
+            window.normalizeText = (str) =>
+                (str || '')
+                    .toString()
+                    .normalize('NFD')
+                    .replace(/[\u0300-\u036f]/g, '')
+                    .toLowerCase()
+                    .trim();
+
+            // Listeners de búsqueda
+            const globalSearch = document.getElementById('global-search');
+            const internalSearch = document.getElementById('internal-search');
+            const clearGlobalBtn = document.getElementById('clear-global-search');
+            const clearInternalBtn = document.getElementById('clear-internal-search');
+
+            const handleGlobalSearch = (e) => {
+                const q = e.target.value.trim();
+                clearGlobalBtn.classList.toggle('hidden', q.length === 0);
+
+                if (q.length > 0) {
+                    currentView = 'search';
+                    activeTag = 'Todas';
+                    document.getElementById('view-home').classList.add('hidden');
+                    document.getElementById('view-pricing').classList.add('hidden');
+                    document.getElementById('view-list').classList.remove('hidden');
+                    internalSearch.value = '';
+                    clearInternalBtn.classList.add('hidden');
+                    renderListView(q);
+                    updateNavHighlight();
+                } else if (currentView === 'search') {
+                    navigateTo('home');
+                }
+            };
+
+            globalSearch.addEventListener('input', handleGlobalSearch);
+            globalSearch.addEventListener('keyup', (e) => {
+                if (e.key === 'Escape') clearGlobalSearch();
+            });
+
+            const handleInternalSearch = (e) => {
+                const q = e.target.value.trim();
+                clearInternalBtn.classList.toggle('hidden', q.length === 0);
+                renderCards(q || (currentView === 'search' ? globalSearch.value.trim() : ''));
+            };
+
+            internalSearch.addEventListener('input', handleInternalSearch);
+            internalSearch.addEventListener('keyup', (e) => {
+                if (e.key === 'Escape') clearInternalSearch();
+            });
+
+            // Cerrar modal al hacer clic fuera o con Escape
+            document.getElementById('detail-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'detail-modal') closeModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') closeModal();
+            });
+        });
+
+        // Tema Claro / Oscuro
+        function initTheme() {
+            const saved = localStorage.getItem('bp_theme');
+            if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('bp_theme', isDark ? 'dark' : 'light');
+            showToast(isDark ? 'Modo oscuro activado' : 'Modo claro activado', 'info');
+        }
+
+        // Navegación
+        function navigateTo(view) {
+            currentView = view;
+            activeTag = 'Todas';
+            document.getElementById('internal-search').value = '';
+            if (view !== 'search') {
+                document.getElementById('global-search').value = '';
+                document.getElementById('clear-global-search').classList.add('hidden');
+            }
+
+            const homeEl = document.getElementById('view-home');
+            const listEl = document.getElementById('view-list');
+            const pricingEl = document.getElementById('view-pricing');
+
+            homeEl.classList.add('hidden');
+            listEl.classList.add('hidden');
+            pricingEl.classList.add('hidden');
+
+            if (view === 'home') {
+                homeEl.classList.remove('hidden');
+            } else if (view === 'pricing') {
+                pricingEl.classList.remove('hidden');
+                renderPricing();
+            } else {
+                listEl.classList.remove('hidden');
+                renderListView();
+            }
+
+            updateNavHighlight();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setPricingFilter(filter) {
+            pricingFilter = filter;
+            document.querySelectorAll('.pf-btn').forEach(btn => {
+                btn.className = 'pf-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all text-slate-600 dark:text-slate-300';
+            });
+            const active = document.getElementById(`pf-${filter}`);
+            if (active) {
+                active.className = 'pf-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm';
+            }
+            renderPricing();
+        }
+
+        function toggleBillingCycle() {
+            billingCycle = billingCycle === 'monthly' ? 'annual' : 'monthly';
+            const knob = document.getElementById('billing-knob');
+            const lMonthly = document.getElementById('billing-label-monthly');
+            const lAnnual = document.getElementById('billing-label-annual');
+
+            if (billingCycle === 'annual') {
+                knob.style.transform = 'translateX(20px)';
+                lAnnual.className = 'text-xs font-bold text-indigo-600 dark:text-indigo-400';
+                lMonthly.className = 'text-xs font-semibold text-slate-500 dark:text-slate-400';
+            } else {
+                knob.style.transform = 'translateX(0px)';
+                lMonthly.className = 'text-xs font-bold text-indigo-600 dark:text-indigo-400';
+                lAnnual.className = 'text-xs font-semibold text-slate-500 dark:text-slate-400';
+            }
+            renderPricing();
+        }
+
+        function renderPricing() {
+            const container = document.getElementById('pricing-sections');
+            let html = '';
+
+            // 1. Precios de Cursos
+            if (pricingFilter === 'all' || pricingFilter === 'cursos') {
+                html += `
+                    <div class="space-y-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                                    <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white inline-flex items-center justify-center"><i data-lucide="graduation-cap" class="w-4 h-4"></i></span>
+                                    Precios de Cursos (7)
+                                </h3>
+                                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Pago único · Incluye acceso de por vida, materiales, ejercicios prácticos y certificado.</p>
+                            </div>
+                        </div>
+
+                        <!-- Pack Completo -->
+                        <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-600 text-white shadow-xl shadow-indigo-500/20 flex flex-col md:flex-row md:items-center justify-between gap-6">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider mb-2">Bono Recomendado · Ahorra un 40%</span>
+                                <h4 class="text-xl sm:text-2xl font-bold">Pack Completo Academia Bill Papas</h4>
+                                <p class="text-xs sm:text-sm text-white/85 mt-1">Acceso total a los 7 cursos (Python, IA, Big Data, Análisis de Datos, Ciencia de Datos, CiberSeguridad y Machine Learning).</p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row md:flex-col items-start sm:items-center md:items-end gap-2 shrink-0">
+                                <div class="text-left md:text-right">
+                                    <span class="text-sm line-through text-white/70 mr-2">1.533€</span>
+                                    <span class="text-3xl font-bold">899€</span>
+                                </div>
+                                <button onclick="requestQuote('Pack Completo Academia (7 Cursos)', '899€ pago único')" class="px-5 py-2.5 rounded-xl bg-white text-indigo-700 font-bold text-xs sm:text-sm hover:bg-slate-100 transition-colors shadow-md">
+                                    Contratar Pack
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${PRICING_DATA.cursos.map(c => `
+                                <div class="rounded-3xl p-6 bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 transition-all shadow-lg shadow-slate-200/40 dark:shadow-none flex flex-col justify-between glass-card">
+                                    <div>
+                                        <div class="flex items-center justify-between mb-3">
+                                            <span class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-bold">${c.level}</span>
+                                            <button onclick="openModal('${c.id}')" class="text-xs font-semibold text-slate-400 hover:text-indigo-500">Ver temario</button>
+                                        </div>
+                                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${c.title}</h4>
+                                        <div class="text-3xl font-bold text-indigo-600 dark:text-indigo-400 mb-4">${c.price}€ <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">pago único</span></div>
+                                        <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
+                                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Acceso de por vida y actualizaciones</li>
+                                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Materiales y ejercicios prácticos</li>
+                                            <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500"></i>Certificado privado de finalización y aprovechamiento</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 2. Precios de Aplicaciones Web (Python)
+            if (pricingFilter === 'all' || pricingFilter === 'apps') {
+                const isAnnual = billingCycle === 'annual';
+                html += `
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-cyan-500 to-teal-600 text-white inline-flex items-center justify-center"><i data-lucide="terminal-square" class="w-4 h-4"></i></span>
+                                Precios de Aplicaciones Web · Python (9)
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                                ${isAnnual ? 'Mostrando tarifa anual con 20% de descuento aplicado (equivalente mensual).' : 'Mostrando tarifa de suscripción mensual. Cambia a Anual arriba para ahorrar un 20%.'}
+                            </p>
+                        </div>
+
+                        <div class="overflow-x-auto rounded-3xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 shadow-lg shadow-slate-200/40 dark:shadow-none glass-card">
+                            <table class="w-full text-left border-collapse">
+                                <thead>
+                                    <tr class="border-b border-slate-200 dark:border-slate-800 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                                        <th class="p-4 sm:p-5 font-bold">Aplicación</th>
+                                        <th class="p-4 sm:p-5 font-bold">Licencia ${isAnnual ? 'Anual (-20%)' : 'Mensual'}</th>
+                                        <th class="p-4 sm:p-5 font-bold">Proyecto a medida</th>
+                                        <th class="p-4 sm:p-5 font-bold text-right">Acción</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
+                                    ${PRICING_DATA.apps.map(a => {
+                    const effectiveMonthly = isAnnual ? Math.round(a.monthly * 0.8) : a.monthly;
+                    const priceLabel = isAnnual
+                        ? `${effectiveMonthly * 12}€/año (${effectiveMonthly}€/mes)`
+                        : `${effectiveMonthly}€/mes`;
+                    return `
+                                            <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition-colors">
+                                                <td class="p-4 sm:p-5">
+                                                    <button onclick="openModal('${a.id}')" class="font-bold text-slate-900 dark:text-white hover:text-cyan-600 dark:hover:text-cyan-400 text-left">${a.title}</button>
+                                                    <div class="text-xs text-slate-500 dark:text-slate-400">${a.subtitle}</div>
+                                                </td>
+                                                <td class="p-4 sm:p-5">
+                                                    <span class="font-bold text-cyan-600 dark:text-cyan-400 text-base">${effectiveMonthly}€</span>
+                                                    <span class="text-xs text-slate-500 dark:text-slate-400">/mes</span>
+                                                    ${isAnnual ? `<div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold">${effectiveMonthly * 12}€ facturado anual</div>` : ''}
+                                                </td>
+                                                <td class="p-4 sm:p-5 font-semibold text-slate-700 dark:text-slate-300">Desde ${a.custom}€</td>
+                                                <td class="p-4 sm:p-5 text-right">
+                                                    <button onclick="requestQuote('App: ${a.title}', '${priceLabel}')" class="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white font-bold text-xs transition-colors whitespace-nowrap">
+                                                        Contratar
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        `;
+                }).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            }
+
+            // 3. Precios de Páginas Web
+            if (pricingFilter === 'all' || pricingFilter === 'webs') {
+                html += `
+                    <div class="space-y-6">
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                                <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-fuchsia-500 to-purple-600 text-white inline-flex items-center justify-center"><i data-lucide="globe" class="w-4 h-4"></i></span>
+                                Precios de Páginas Web (8)
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Tarifas orientativas de desarrollo completo y mantenimiento mensual opcional.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                            ${PRICING_DATA.webs.map(w => `
+                                <div class="rounded-3xl p-6 bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 hover:border-fuchsia-400 transition-all shadow-lg shadow-slate-200/40 dark:shadow-none flex flex-col justify-between glass-card">
+                                    <div>
+                                        <span class="inline-block px-2.5 py-1 rounded-full bg-fuchsia-50 dark:bg-fuchsia-950 text-fuchsia-700 dark:text-fuchsia-300 text-[11px] font-bold mb-3">${w.tier}</span>
+                                        <h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">${w.title}</h4>
+                                        <div class="text-3xl font-bold text-fuchsia-600 dark:text-fuchsia-400 mb-1">${w.price}€</div>
+                                        <div class="text-xs text-slate-500 dark:text-slate-400 mb-4">Mantenimiento: ${w.maintenance}€/mes</div>
+                                        <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 mb-6">
+                                            ${w.highlights.map(h => `<li class="flex items-start gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>${h}</span></li>`).join('')}
+                                        </ul>
+                                    </div>
+                                    <div class="space-y-2">
+                                        <button onclick="requestQuote('Web: ${w.title}', '${w.price}€ + ${w.maintenance}€/mes')" class="w-full py-2.5 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-bold text-xs transition-colors">
+                                            Solicitar presupuesto
+                                        </button>
+                                        <button onclick="openModal('${w.id}')" class="w-full py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 font-semibold text-xs hover:border-fuchsia-400 transition-colors">
+                                            Ver detalles
+                                        </button>
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+            lucide.createIcons();
+        }
+
+        function requestQuote(itemName, priceText) {
+            showToast(`Solicitud enviada para "${itemName}" (${priceText}). Te contactaremos pronto.`, 'success');
+        }
+
+        function goToItemPricing() {
+            if (!activeModalItem) return;
+            const cat = activeModalItem.category;
+            closeModal();
+            pricingFilter = cat;
+            navigateTo('pricing');
+            setPricingFilter(cat);
+        }
+
+        function clearGlobalSearch() {
+            document.getElementById('global-search').value = '';
+            document.getElementById('clear-global-search').classList.add('hidden');
+            if (currentView === 'search') navigateTo('home');
+        }
+
+        function clearInternalSearch() {
+            document.getElementById('internal-search').value = '';
+            document.getElementById('clear-internal-search').classList.add('hidden');
+            const fallbackQ = currentView === 'search'
+                ? document.getElementById('global-search').value.trim()
+                : '';
+            renderCards(fallbackQ);
+        }
+
+        function updateNavHighlight() {
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all text-slate-600 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-800';
+            });
+            const activeBtn = document.getElementById(`nav-${currentView}`);
+            if (activeBtn) {
+                activeBtn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all bg-white dark:bg-slate-800 text-indigo-600 dark:text-indigo-400 shadow-sm';
+            }
+        }
+
+        // Renderizar cabecera de vista lista + filtros
+        function renderListView(globalQuery = '') {
+            const titleEl = document.getElementById('list-title');
+            const subtitleEl = document.getElementById('list-subtitle');
+            const iconBox = document.getElementById('list-icon-box');
+
+            const meta = {
+                cursos: {
+                    title: 'Cursos',
+                    subtitle: '7 programas de formación especializada',
+                    icon: 'graduation-cap',
+                    gradient: 'from-indigo-500 to-blue-600'
+                },
+                apps: {
+                    title: 'Aplicaciones Web',
+                    subtitle: 'Aplicaciones Python · 9 herramientas interactivas',
+                    icon: 'terminal-square',
+                    gradient: 'from-cyan-500 to-teal-600'
+                },
+                webs: {
+                    title: 'Páginas Web',
+                    subtitle: '8 plataformas y sitios web desarrollados',
+                    icon: 'globe',
+                    gradient: 'from-fuchsia-500 to-purple-600'
+                },
+                favorites: {
+                    title: 'Favoritos',
+                    subtitle: 'Tus cursos, aplicaciones y webs guardados',
+                    icon: 'heart',
+                    gradient: 'from-rose-500 to-pink-600'
+                },
+                search: {
+                    title: 'Resultados de búsqueda',
+                    subtitle: `Mostrando coincidencias para "${globalQuery}"`,
+                    icon: 'search',
+                    gradient: 'from-indigo-500 to-cyan-500'
+                }
+            }[currentView];
+
+            titleEl.textContent = meta.title;
+            subtitleEl.textContent = meta.subtitle;
+            iconBox.className = `w-11 h-11 rounded-xl flex items-center justify-center text-white shadow-md bg-gradient-to-br ${meta.gradient}`;
+            iconBox.innerHTML = `<i data-lucide="${meta.icon}" class="w-5 h-5"></i>`;
+
+            renderTagFilters(globalQuery);
+            renderCards(globalQuery || document.getElementById('internal-search').value.trim());
+            lucide.createIcons();
+        }
+
+        function getBaseItemsForView() {
+            if (currentView === 'favorites') {
+                return CATALOG.filter(item => favorites.includes(item.id));
+            }
+            if (currentView === 'search') {
+                return CATALOG;
+            }
+            return CATALOG.filter(item => item.category === currentView);
+        }
+
+        function renderTagFilters(globalQuery = '') {
+            const container = document.getElementById('tag-filters');
+            const items = getBaseItemsForView();
+            const tagsSet = new Set(['Todas']);
+            items.forEach(i => i.tags.forEach(t => tagsSet.add(t)));
+
+            if (tagsSet.size <= 1) {
+                container.innerHTML = '';
+                return;
+            }
+
+            container.innerHTML = Array.from(tagsSet).map(tag => {
+                const isActive = tag === activeTag;
+                const cls = isActive
+                    ? 'bg-indigo-600 text-white shadow-sm'
+                    : 'bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400';
+                return `<button onclick="setTagFilter('${tag}')" class="px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all ${cls}">${tag}</button>`;
+            }).join('');
+        }
+
+        function setTagFilter(tag) {
+            activeTag = tag;
+            renderTagFilters();
+            const q = currentView === 'search'
+                ? document.getElementById('global-search').value.trim()
+                : document.getElementById('internal-search').value.trim();
+            renderCards(q);
+        }
+
+        function resetFilters() {
+            activeTag = 'Todas';
+            document.getElementById('internal-search').value = '';
+            document.getElementById('clear-internal-search').classList.add('hidden');
+            if (currentView === 'search') {
+                document.getElementById('global-search').value = '';
+                document.getElementById('clear-global-search').classList.add('hidden');
+                navigateTo('home');
+                return;
+            }
+            renderTagFilters();
+            renderCards('');
+        }
+
+        // Renderizar tarjetas
+        function renderCards(query = '') {
+            const grid = document.getElementById('items-grid');
+            const emptyState = document.getElementById('empty-state');
+            const norm = window.normalizeText || ((s) => (s || '').toLowerCase().trim());
+            const q = norm(query);
+
+            let items = getBaseItemsForView();
+
+            if (activeTag !== 'Todas') {
+                items = items.filter(i => i.tags.includes(activeTag));
+            }
+
+            if (q) {
+                items = items.filter(i =>
+                    norm(i.title).includes(q) ||
+                    norm(i.description).includes(q) ||
+                    norm(i.categoryLabel).includes(q) ||
+                    i.tags.some(t => norm(t).includes(q)) ||
+                    i.features.some(f => norm(f).includes(q))
+                );
+            }
+
+            if (items.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                lucide.createIcons();
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = items.map(item => {
+                const isFav = favorites.includes(item.id);
+                const hasThumb = Boolean(item.thumbnail && item.thumbnail.trim());
+                return `
+                    <article onclick="openModal('${item.id}')" class="group cursor-pointer overflow-hidden rounded-3xl bg-white/85 dark:bg-slate-900/85 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-lg shadow-slate-200/40 dark:shadow-none hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between glass-card">
+                        <div>
+                            ${hasThumb ? `
+                                <div class="relative aspect-video w-full overflow-hidden bg-gradient-to-br ${item.gradient}">
+                                    <img
+                                        src="${item.thumbnail}"
+                                        alt="${item.thumbnailAlt || item.title}"
+                                        loading="lazy"
+                                        class="h-full w-full object-cover group-hover:scale-105 transition-transform duration-300"
+                                        onerror="this.parentElement.classList.add('hidden'); this.parentElement.nextElementSibling.querySelector('.card-fallback-header').classList.remove('hidden');"
+                                    >
+                                    <button onclick="event.stopPropagation(); toggleFavorite('${item.id}')" title="${isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}" class="absolute top-3 right-3 p-2 rounded-xl backdrop-blur-md border transition-all ${isFav ? 'bg-rose-500/90 border-rose-400 text-white' : 'bg-slate-950/60 border-white/20 text-white hover:bg-rose-500'}">
+                                        <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
+                                    </button>
+                                </div>
+                            ` : ''}
+                            <div class="p-6 pb-0">
+                                <div class="card-fallback-header flex items-start justify-between mb-4 ${hasThumb ? 'hidden' : ''}">
+                                    <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${item.gradient} text-white flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                                        <i data-lucide="${item.icon}" class="w-6 h-6"></i>
+                                    </div>
+                                    <button onclick="event.stopPropagation(); toggleFavorite('${item.id}')" title="${isFav ? 'Quitar de favoritos' : 'Guardar en favoritos'}" class="p-2 rounded-xl border transition-all ${isFav ? 'bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800 text-rose-500' : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-400 hover:text-rose-500'}">
+                                        <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
+                                    </button>
+                                </div>
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">${item.categoryLabel}</span>
+                                <h3 class="text-xl font-bold text-slate-900 dark:text-white mt-0.5 mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${item.title}</h3>
+                                <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed mb-4">${item.description}</p>
+                            </div>
+                        </div>
+                        <div class="px-6 pb-6">
+                            <div class="flex flex-wrap gap-1.5 mb-4">
+                                ${item.tags.slice(0, 3).map(tag => `<span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-[11px] font-semibold text-slate-600 dark:text-slate-300">${tag}</span>`).join('')}
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
+                                <span>Ver detalles</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // Modal de detalle
+        function openModal(id) {
+            const item = CATALOG.find(i => i.id === id);
+            if (!item) return;
+            activeModalItem = item;
+
+            const thumbWrap = document.getElementById('modal-thumbnail-wrap');
+            const thumbImg = document.getElementById('modal-thumbnail');
+            if (item.thumbnail && item.thumbnail.trim()) {
+                thumbImg.src = item.thumbnail;
+                thumbImg.alt = item.thumbnailAlt || item.title;
+                thumbImg.onerror = () => thumbWrap.classList.add('hidden');
+                thumbWrap.classList.remove('hidden');
+            } else {
+                thumbImg.src = '';
+                thumbWrap.classList.add('hidden');
+            }
+
+            document.getElementById('modal-icon').className = `w-14 h-14 shrink-0 rounded-2xl flex items-center justify-center text-white shadow-lg bg-gradient-to-br ${item.gradient}`;
+            document.getElementById('modal-icon').innerHTML = `<i data-lucide="${item.icon}" class="w-7 h-7"></i>`;
+            document.getElementById('modal-category').textContent = item.categoryLabel;
+            document.getElementById('modal-title').textContent = item.title;
+            document.getElementById('modal-description').textContent = item.description;
+            document.getElementById('modal-features-title').textContent = item.featuresTitle;
+            document.getElementById('modal-primary-text').textContent = item.actionText;
+
+            document.getElementById('modal-tags').innerHTML = item.tags.map(tag =>
+                `<span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800 text-xs font-semibold">${tag}</span>`
+            ).join('');
+
+            document.getElementById('modal-features').innerHTML = item.features.map(feat =>
+                `<li class="flex items-start gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500 shrink-0 mt-0.5"></i><span>${feat}</span></li>`
+            ).join('');
+
+            updateModalFavButton();
+
+            const modal = document.getElementById('detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+            activeModalItem = null;
+        }
+
+        function updateModalFavButton() {
+            if (!activeModalItem) return;
+            const isFav = favorites.includes(activeModalItem.id);
+            const btn = document.getElementById('modal-fav-btn');
+            const text = document.getElementById('modal-fav-text');
+            if (isFav) {
+                btn.className = 'py-3 px-5 rounded-xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-600 dark:text-rose-400 font-bold text-sm flex items-center justify-center gap-2 transition-all';
+                text.textContent = 'En favoritos';
+            } else {
+                btn.className = 'py-3 px-5 rounded-xl border border-slate-200 dark:border-slate-700 hover:border-rose-400 dark:hover:border-rose-500 text-slate-700 dark:text-slate-200 font-bold text-sm flex items-center justify-center gap-2 transition-all';
+                text.textContent = 'Guardar en favoritos';
+            }
+        }
+
+        function toggleFavoriteFromModal() {
+            if (!activeModalItem) return;
+            toggleFavorite(activeModalItem.id);
+            updateModalFavButton();
+        }
+
+        function handlePrimaryAction() {
+            if (!activeModalItem) return;
+            showToast(`Accediendo a "${activeModalItem.title}"...`, 'success');
+        }
+
+        // Favoritos con localStorage
+        function toggleFavorite(id) {
+            const item = CATALOG.find(i => i.id === id);
+            const idx = favorites.indexOf(id);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast(`"${item.title}" eliminado de favoritos`, 'info');
+            } else {
+                favorites.push(id);
+                showToast(`"${item.title}" guardado en favoritos`, 'success');
+            }
+            localStorage.setItem('bp_favorites', JSON.stringify(favorites));
+            updateFavBadge();
+
+            if (currentView !== 'home') {
+                const q = currentView === 'search'
+                    ? document.getElementById('global-search').value.trim()
+                    : document.getElementById('internal-search').value.trim();
+                renderCards(q);
+            }
+        }
+
+        function updateFavBadge() {
+            const badge = document.getElementById('fav-badge');
+            if (favorites.length > 0) {
+                badge.textContent = favorites.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        // Toast Notifications
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-600 text-white',
+                info: 'bg-slate-900 dark:bg-white text-white dark:text-slate-900',
+            }[type] || 'bg-slate-900 text-white';
+
+            toast.className = `pointer-events-auto px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 animate-slide-up ${colors}`;
+            toast.innerHTML = `<i data-lucide="${type === 'success' ? 'check-circle' : 'info'}" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+    </script>
+</body>
+
+</html>

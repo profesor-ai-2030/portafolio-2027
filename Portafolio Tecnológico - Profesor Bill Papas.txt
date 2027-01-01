@@ -1,0 +1,37 @@
+Los cuadros de la hoja principal son los siguientes : 
+1. Cursos, 2. Aplicaciones Web, 3. Páginas Web
+
+...en seguida te proporciono que incluiye cada cuadro (cuando los visitantes hagan clic en los cuadros)...
+
+Cursos : 
+Python
+Inteligencia Artificial
+Big Data
+Análisis de Datos
+Ciencia de Datos
+CiberSeguridad
+Machine Learning
+
+***
+
+Aplicaciones Python : 
+Agente
+Derebro
+Consultas
+CSV
+Panel de Control
+Presupuestos
+Radar
+SpatialAI
+Tareas
+
+***
+
+Páginas Web : 
+Carpintería
+Clinica Cemediq
+Hamila Health
+Plataforma Odontológica
+
+***
+
