@@ -68,7 +68,6 @@
             -webkit-backdrop-filter: blur(12px);
         }
 
-        /* Scrollbar personalizada */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -176,7 +175,6 @@
 
         <!-- VISTA: PORTADA (HOME) -->
         <section id="view-home" class="animate-fade-in">
-            <!-- Hero -->
             <div class="text-center max-w-3xl mx-auto mb-12 md:mb-16">
                 <div
                     class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/80 dark:border-indigo-800/80 text-indigo-700 dark:text-indigo-300 text-xs font-semibold mb-5">
@@ -195,10 +193,8 @@
                 </p>
             </div>
 
-            <!-- 3 Grandes Cuadros / Tarjetas Interactivas -->
+            <!-- 3 Grandes Cuadros -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-
-                <!-- Cuadro 1: Cursos -->
                 <div onclick="navigateTo('cursos')"
                     class="group cursor-pointer relative overflow-hidden rounded-3xl p-7 sm:p-8 bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 shadow-xl shadow-slate-200/50 dark:shadow-none hover:shadow-2xl hover:shadow-indigo-500/10 hover:-translate-y-1.5 transition-all duration-300 glass-card flex flex-col justify-between min-h-[290px]">
                     <div
@@ -231,7 +227,6 @@
                     </div>
                 </div>
 
-                <!-- Cuadro 2: Aplicaciones Web -->
                 <div onclick="navigateTo('apps')"
                     class="group cursor-pointer relative overflow-hidden rounded-3xl p-7 sm:p-8 bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-cyan-400 dark:hover:border-cyan-500 shadow-xl shadow-slate-200/50 dark:shadow-none hover:shadow-2xl hover:shadow-cyan-500/10 hover:-translate-y-1.5 transition-all duration-300 glass-card flex flex-col justify-between min-h-[290px]">
                     <div
@@ -267,7 +262,6 @@
                     </div>
                 </div>
 
-                <!-- Cuadro 3: Páginas Web -->
                 <div onclick="navigateTo('webs')"
                     class="group cursor-pointer relative overflow-hidden rounded-3xl p-7 sm:p-8 bg-white/80 dark:bg-slate-900/80 border border-slate-200/80 dark:border-slate-800 hover:border-fuchsia-400 dark:hover:border-fuchsia-500 shadow-xl shadow-slate-200/50 dark:shadow-none hover:shadow-2xl hover:shadow-fuchsia-500/10 hover:-translate-y-1.5 transition-all duration-300 glass-card flex flex-col justify-between min-h-[290px]">
                     <div
@@ -300,7 +294,6 @@
                             class="w-4 h-4 group-hover:translate-x-1.5 transition-transform"></i>
                     </div>
                 </div>
-
             </div>
 
             <!-- Estadísticas rápidas -->
@@ -330,7 +323,6 @@
 
         <!-- VISTA: DETALLE DE CATEGORÍA / FAVORITOS / BÚSQUEDA GLOBAL -->
         <section id="view-list" class="hidden animate-slide-up">
-            <!-- Cabecera de vista -->
             <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
                 <div>
                     <button onclick="navigateTo('home')"
@@ -349,7 +341,6 @@
                     </div>
                 </div>
 
-                <!-- Buscador interno -->
                 <div class="relative w-full md:w-72">
                     <i data-lucide="filter"
                         class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none"></i>
@@ -362,13 +353,9 @@
                 </div>
             </div>
 
-            <!-- Filtros por etiqueta -->
             <div id="tag-filters" class="flex flex-wrap gap-2 mb-6"></div>
-
-            <!-- Grid de tarjetas -->
             <div id="items-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
 
-            <!-- Estado vacío -->
             <div id="empty-state"
                 class="hidden text-center py-16 px-4 rounded-3xl bg-white/60 dark:bg-slate-900/60 border border-dashed border-slate-300 dark:border-slate-700">
                 <div
@@ -387,7 +374,6 @@
 
         <!-- VISTA: PRECIOS Y TARIFAS -->
         <section id="view-pricing" class="hidden animate-slide-up">
-            <!-- Cabecera de Precios -->
             <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
                 <div>
                     <button onclick="navigateTo('home')"
@@ -409,7 +395,6 @@
                     </div>
                 </div>
 
-                <!-- Filtros por categoría + Selector Mensual/Anual -->
                 <div class="flex flex-wrap items-center gap-3">
                     <div
                         class="flex flex-wrap gap-1.5 bg-slate-100/90 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800">
@@ -442,7 +427,6 @@
                 </div>
             </div>
 
-            <!-- Contenido dinámico de Precios -->
             <div id="pricing-sections" class="space-y-12"></div>
         </section>
 
@@ -489,6 +473,11 @@
             </div>
 
             <div class="flex flex-col sm:flex-row gap-3">
+                <a id="modal-primary-link" href="#" target="_blank" rel="noopener noreferrer"
+                    class="hidden flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition-all">
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                    <span id="modal-primary-link-text">Visitar vista previa</span>
+                </a>
                 <button id="modal-primary-btn" onclick="handlePrimaryAction()"
                     class="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-indigo-600 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 flex items-center justify-center gap-2 transition-all">
                     <i data-lucide="rocket" class="w-4 h-4"></i>
@@ -508,10 +497,8 @@
         </div>
     </div>
 
-    <!-- Contenedor de Toast Notifications -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Pie de página OBLIGATORIO -->
     <footer
         class="mt-auto border-t border-slate-200/80 dark:border-slate-800/80 bg-white/60 dark:bg-slate-950/60 glass-card">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
@@ -521,11 +508,9 @@
         </div>
     </footer>
 
-    <!-- Lógica de la Aplicación -->
     <script>
-        // Base de datos completa con los 3 grupos exactos solicitados
         const CATALOG = [
-            // Categoría 1: Cursos (7 elementos)
+            // Cursos (7)
             {
                 id: 'curso-python',
                 category: 'cursos',
@@ -544,7 +529,8 @@
                     'Manipulación de archivos, automatización y scripting.',
                     'Proyectos reales con librerías del ecosistema Python.'
                 ],
-                actionText: 'Iniciar curso'
+                actionText: 'Iniciar curso',
+                previewUrl: 'https://profesor-ai-2030.github.io/curso-python/'
             },
             {
                 id: 'curso-ia',
@@ -666,7 +652,7 @@
                 actionText: 'Iniciar curso'
             },
 
-            // Categoría 2: Aplicaciones Web / Aplicaciones Python (9 elementos)
+            // Aplicaciones Python (9)
             {
                 id: 'app-agente',
                 category: 'apps',
@@ -848,7 +834,7 @@
                 actionText: 'Abrir aplicación'
             },
 
-            // Categoría 3: Páginas Web (10 elementos)
+            // Páginas Web (10) con previewUrl en (_blank)
             {
                 id: 'web-bolsa',
                 category: 'webs',
@@ -867,7 +853,8 @@
                     'Listas de seguimiento personalizadas y alertas clave.',
                     'Diseño adaptable a escritorio y dispositivos móviles.'
                 ],
-                actionText: 'Visitar vista previa'
+                actionText: 'Visitar vista previa',
+                previewUrl: 'https://profesor-ai-2030.github.io/bolsa/'
             },
             {
                 id: 'web-carpinteria',
@@ -887,7 +874,8 @@
                     'Formulario de contacto y solicitud de visita.',
                     'Optimizada para carga rápida y dispositivos móviles.'
                 ],
-                actionText: 'Visitar vista previa'
+                actionText: 'Visitar vista previa',
+                previewUrl: 'https://profesor-ai-2030.github.io/carpinter-a/'
             },
             {
                 id: 'web-cemediq',
@@ -907,7 +895,8 @@
                     'Diseño limpio, accesible y adaptado a móviles.',
                     'Información clara de ubicación y contacto.'
                 ],
-                actionText: 'Visitar vista previa'
+                actionText: 'Visitar vista previa',
+                previewUrl: 'https://clinicacemediq.com/'
             },
             {
                 id: 'web-hamila',
@@ -927,7 +916,8 @@
                     'Llamadas a la acción claras para consultas.',
                     'Rendimiento optimizado y SEO estructurado.'
                 ],
-                actionText: 'Visitar vista previa'
+                actionText: 'Visitar vista previa',
+                previewUrl: 'https://hamilahealthfoundation.org/'
             },
             {
                 id: 'web-odontologica',
@@ -947,7 +937,8 @@
                     'Navegación intuitiva para citas y seguimiento.',
                     'Diseño totalmente adaptable a tablets y móviles.'
                 ],
-                actionText: 'Visitar vista previa'
+                actionText: 'Visitar vista previa',
+                previewUrl: 'https://profesor-ai-2030.github.io/plataforma-dental/'
             },
             {
                 id: 'web-manyuri-ordonez',
@@ -967,7 +958,8 @@
                     'Sección de contacto y solicitud de consultas.',
                     'Optimización de velocidad y posicionamiento SEO.'
                 ],
-                actionText: 'Visitar vista previa'
+                actionText: 'Visitar vista previa',
+                previewUrl: 'https://profesor-ai-2030.github.io/manyuri-ordonez/'
             },
             {
                 id: 'web-daniela-espinoza',
@@ -987,7 +979,8 @@
                     'Sección de contacto y solicitud de consultas.',
                     'Optimización de velocidad y posicionamiento SEO.'
                 ],
-                actionText: 'Visitar vista previa'
+                actionText: 'Visitar vista previa',
+                previewUrl: 'https://profesor-ai-2030.github.io/daniela-espinoza/'
             },
             {
                 id: 'web-mediconnect',
@@ -1007,7 +1000,8 @@
                     'Interfaz moderna, accesible y adaptada a móviles.',
                     'Enfoque en la experiencia del paciente y optimización SEO.'
                 ],
-                actionText: 'Visitar vista previa'
+                actionText: 'Visitar vista previa',
+                previewUrl: 'https://profesor-ai-2030.github.io/mediconnect/'
             },
             {
                 id: 'web-personajes-3d',
@@ -1027,7 +1021,8 @@
                     'Diseño inmersivo, rápido y adaptado a dispositivos móviles.',
                     'Optimización de carga y posicionamiento SEO.'
                 ],
-                actionText: 'Visitar vista previa'
+                actionText: 'Visitar vista previa',
+                previewUrl: 'https://profesor-ai-2030.github.io/personajes-3d/'
             },
             {
                 id: 'web-asesoria-contratos',
@@ -1047,19 +1042,18 @@
                     'Diseño sobrio, confiable y adaptado a dispositivos móviles.',
                     'Optimización de velocidad y posicionamiento SEO.'
                 ],
-                actionText: 'Visitar vista previa'
+                actionText: 'Visitar vista previa',
+                previewUrl: 'https://profesor-ai-2030.github.io/aviso-legal-y-contratos/'
             }
         ];
 
-        // Estado de la aplicación
         let currentView = 'home';
         let activeTag = 'Todas';
         let activeModalItem = null;
         let favorites = JSON.parse(localStorage.getItem('bp_favorites') || '[]');
-        let billingCycle = 'monthly'; // 'monthly' | 'annual'
-        let pricingFilter = 'all';    // 'all' | 'cursos' | 'apps' | 'webs'
+        let billingCycle = 'monthly';
+        let pricingFilter = 'all';
 
-        // Tarifas y precios en EUR (€) para cada elemento del catálogo
         const PRICING_DATA = {
             cursos: [
                 { id: 'curso-python', title: 'Python', price: 149, level: 'Inicial - Avanzado' },
@@ -1095,14 +1089,12 @@
             ]
         };
 
-        // Inicialización
         document.addEventListener('DOMContentLoaded', () => {
             initTheme();
             updateFavBadge();
             updateNavHighlight();
             lucide.createIcons();
 
-            // Normalizador para ignorar mayúsculas, minúsculas y tildes/acentos
             window.normalizeText = (str) =>
                 (str || '')
                     .toString()
@@ -1111,7 +1103,6 @@
                     .toLowerCase()
                     .trim();
 
-            // Listeners de búsqueda
             const globalSearch = document.getElementById('global-search');
             const internalSearch = document.getElementById('internal-search');
             const clearGlobalBtn = document.getElementById('clear-global-search');
@@ -1152,7 +1143,6 @@
                 if (e.key === 'Escape') clearInternalSearch();
             });
 
-            // Cerrar modal al hacer clic fuera o con Escape
             document.getElementById('detail-modal').addEventListener('click', (e) => {
                 if (e.target.id === 'detail-modal') closeModal();
             });
@@ -1161,7 +1151,6 @@
             });
         });
 
-        // Tema Claro / Oscuro
         function initTheme() {
             const saved = localStorage.getItem('bp_theme');
             if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
@@ -1177,7 +1166,6 @@
             showToast(isDark ? 'Modo oscuro activado' : 'Modo claro activado', 'info');
         }
 
-        // Navegación
         function navigateTo(view) {
             currentView = view;
             activeTag = 'Todas';
@@ -1187,21 +1175,17 @@
                 document.getElementById('clear-global-search').classList.add('hidden');
             }
 
-            const homeEl = document.getElementById('view-home');
-            const listEl = document.getElementById('view-list');
-            const pricingEl = document.getElementById('view-pricing');
-
-            homeEl.classList.add('hidden');
-            listEl.classList.add('hidden');
-            pricingEl.classList.add('hidden');
+            document.getElementById('view-home').classList.add('hidden');
+            document.getElementById('view-list').classList.add('hidden');
+            document.getElementById('view-pricing').classList.add('hidden');
 
             if (view === 'home') {
-                homeEl.classList.remove('hidden');
+                document.getElementById('view-home').classList.remove('hidden');
             } else if (view === 'pricing') {
-                pricingEl.classList.remove('hidden');
+                document.getElementById('view-pricing').classList.remove('hidden');
                 renderPricing();
             } else {
-                listEl.classList.remove('hidden');
+                document.getElementById('view-list').classList.remove('hidden');
                 renderListView();
             }
 
@@ -1243,7 +1227,6 @@
             const container = document.getElementById('pricing-sections');
             let html = '';
 
-            // 1. Precios de Cursos
             if (pricingFilter === 'all' || pricingFilter === 'cursos') {
                 html += `
                     <div class="space-y-6">
@@ -1257,7 +1240,6 @@
                             </div>
                         </div>
 
-                        <!-- Pack Completo -->
                         <div class="rounded-3xl p-6 sm:p-7 bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-600 text-white shadow-xl shadow-indigo-500/20 flex flex-col md:flex-row md:items-center justify-between gap-6">
                             <div>
                                 <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-[11px] font-bold uppercase tracking-wider mb-2">Bono Recomendado · Ahorra un 40%</span>
@@ -1298,7 +1280,6 @@
                 `;
             }
 
-            // 2. Precios de Aplicaciones Web (Python)
             if (pricingFilter === 'all' || pricingFilter === 'apps') {
                 const isAnnual = billingCycle === 'annual';
                 html += `
@@ -1356,7 +1337,6 @@
                 `;
             }
 
-            // 3. Precios de Páginas Web
             if (pricingFilter === 'all' || pricingFilter === 'webs') {
                 html += `
                     <div class="space-y-6">
@@ -1437,43 +1417,17 @@
             }
         }
 
-        // Renderizar cabecera de vista lista + filtros
         function renderListView(globalQuery = '') {
             const titleEl = document.getElementById('list-title');
             const subtitleEl = document.getElementById('list-subtitle');
             const iconBox = document.getElementById('list-icon-box');
 
             const meta = {
-                cursos: {
-                    title: 'Cursos',
-                    subtitle: '7 programas de formación especializada',
-                    icon: 'graduation-cap',
-                    gradient: 'from-indigo-500 to-blue-600'
-                },
-                apps: {
-                    title: 'Aplicaciones Web',
-                    subtitle: 'Aplicaciones Python · 9 herramientas interactivas',
-                    icon: 'terminal-square',
-                    gradient: 'from-cyan-500 to-teal-600'
-                },
-                webs: {
-                    title: 'Páginas Web',
-                    subtitle: '10 plataformas y sitios web desarrollados',
-                    icon: 'globe',
-                    gradient: 'from-fuchsia-500 to-purple-600'
-                },
-                favorites: {
-                    title: 'Favoritos',
-                    subtitle: 'Tus cursos, aplicaciones y webs guardados',
-                    icon: 'heart',
-                    gradient: 'from-rose-500 to-pink-600'
-                },
-                search: {
-                    title: 'Resultados de búsqueda',
-                    subtitle: `Mostrando coincidencias para "${globalQuery}"`,
-                    icon: 'search',
-                    gradient: 'from-indigo-500 to-cyan-500'
-                }
+                cursos: { title: 'Cursos', subtitle: '7 programas de formación especializada', icon: 'graduation-cap', gradient: 'from-indigo-500 to-blue-600' },
+                apps: { title: 'Aplicaciones Web', subtitle: 'Aplicaciones Python · 9 herramientas interactivas', icon: 'terminal-square', gradient: 'from-cyan-500 to-teal-600' },
+                webs: { title: 'Páginas Web', subtitle: '10 plataformas y sitios web desarrollados', icon: 'globe', gradient: 'from-fuchsia-500 to-purple-600' },
+                favorites: { title: 'Favoritos', subtitle: 'Tus cursos, aplicaciones y webs guardados', icon: 'heart', gradient: 'from-rose-500 to-pink-600' },
+                search: { title: 'Resultados de búsqueda', subtitle: `Mostrando coincidencias para "${globalQuery}"`, icon: 'search', gradient: 'from-indigo-500 to-cyan-500' }
             }[currentView];
 
             titleEl.textContent = meta.title;
@@ -1487,16 +1441,12 @@
         }
 
         function getBaseItemsForView() {
-            if (currentView === 'favorites') {
-                return CATALOG.filter(item => favorites.includes(item.id));
-            }
-            if (currentView === 'search') {
-                return CATALOG;
-            }
+            if (currentView === 'favorites') return CATALOG.filter(item => favorites.includes(item.id));
+            if (currentView === 'search') return CATALOG;
             return CATALOG.filter(item => item.category === currentView);
         }
 
-        function renderTagFilters(globalQuery = '') {
+        function renderTagFilters() {
             const container = document.getElementById('tag-filters');
             const items = getBaseItemsForView();
             const tagsSet = new Set(['Todas']);
@@ -1539,7 +1489,6 @@
             renderCards('');
         }
 
-        // Renderizar tarjetas
         function renderCards(query = '') {
             const grid = document.getElementById('items-grid');
             const emptyState = document.getElementById('empty-state');
@@ -1547,11 +1496,7 @@
             const q = norm(query);
 
             let items = getBaseItemsForView();
-
-            if (activeTag !== 'Todas') {
-                items = items.filter(i => i.tags.includes(activeTag));
-            }
-
+            if (activeTag !== 'Todas') items = items.filter(i => i.tags.includes(activeTag));
             if (q) {
                 items = items.filter(i =>
                     norm(i.title).includes(q) ||
@@ -1620,7 +1565,6 @@
             lucide.createIcons();
         }
 
-        // Modal de detalle
         function openModal(id) {
             const item = CATALOG.find(i => i.id === id);
             if (!item) return;
@@ -1644,7 +1588,22 @@
             document.getElementById('modal-title').textContent = item.title;
             document.getElementById('modal-description').textContent = item.description;
             document.getElementById('modal-features-title').textContent = item.featuresTitle;
-            document.getElementById('modal-primary-text').textContent = item.actionText;
+
+            const primaryLink = document.getElementById('modal-primary-link');
+            const primaryBtn = document.getElementById('modal-primary-btn');
+            const primaryLinkText = document.getElementById('modal-primary-link-text');
+
+            if (item.previewUrl && item.previewUrl.trim()) {
+                primaryLink.href = item.previewUrl;
+                primaryLinkText.textContent = item.actionText;
+                primaryLink.classList.remove('hidden');
+                primaryBtn.classList.add('hidden');
+            } else {
+                primaryLink.href = '#';
+                primaryLink.classList.add('hidden');
+                primaryBtn.classList.remove('hidden');
+                document.getElementById('modal-primary-text').textContent = item.actionText;
+            }
 
             document.getElementById('modal-tags').innerHTML = item.tags.map(tag =>
                 `<span class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800 text-xs font-semibold">${tag}</span>`
@@ -1696,7 +1655,6 @@
             showToast(`Accediendo a "${activeModalItem.title}"...`, 'success');
         }
 
-        // Favoritos con localStorage
         function toggleFavorite(id) {
             const item = CATALOG.find(i => i.id === id);
             const idx = favorites.indexOf(id);
@@ -1728,7 +1686,6 @@
             }
         }
 
-        // Toast Notifications
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
